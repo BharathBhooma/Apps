@@ -5,6 +5,7 @@ import java.util.Iterator;
 import java.util.Set;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.edge.EdgeDriver;
@@ -17,7 +18,7 @@ import java.math.BigDecimal;
 
 public class Timesheet {
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws InterruptedException {
 		// TODO Auto-generated method stub
 
 		System.setProperty("webdriver.edge.driver", "C:\\Users\\v-bbharath\\Downloads\\edgedriver_win64 (2)\\msedgedriver.exe");
@@ -38,9 +39,17 @@ public class Timesheet {
 		String ParentId = it.next();
 		String childID = it.next();
 		driver.switchTo().window(childID);
+	 WebElement efforts = driver.findElement(By.id("effortAssign01"));
+	 efforts.clear();
+	 efforts.sendKeys("9");
+	 JavascriptExecutor js =  (JavascriptExecutor) driver;
+	 js.executeScript("window.scrollBy(0,500)");
+	 Thread.sleep(1000);
+	 js.executeScript("window.scrollBy(0,-500)");
+	 driver.findElement(By.xpath(("(//input[@class='button buttonClass'])[2]"))).click();
+	WebElement successfull = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[text()='Timesheet Saved Successfully']")));
+	System.out.println(successfull.getText());
 		
-		WebElement fill =wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@class='fullEffort']")));
-		fill.click();
 		
 	
 		}
